@@ -3283,7 +3283,7 @@ $('lookup').addEventListener('submit', async (e) => {
     selected = s;
     $('student-details').innerHTML = [
       ['รหัสนักศึกษา', s.student_id],
-      ['ชื่อย่อ', s.full_name],
+      ['ชื่อ-นามสกุล', s.full_name],
       ['กิจกรรม', s.event.event_name],
       ['วันที่', fmtDate(s.event.event_date)],
     ]
