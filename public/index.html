@@ -3280,18 +3280,20 @@ $('lookup').addEventListener('submit', async (e) => {
     const eventId = current.event_id;
     const s = await api('getStudentById', { studentId: id, eventId });
     if (!allowed() || current?.event_id !== eventId) throw Error('กิจกรรมเปลี่ยนหรือปิดแล้ว');
-    selected = s;
-selected = s;
-$('student-details').innerHTML = [
-  ['รหัสนักศึกษา', s.student_id],
-  ['ชื่อ-นามสกุล', s.full_name],
-  ['ชื่อเล่น', s.nickname || '-'],
-  ['ชั้นปี', s.year || '-'],
-  ['คณะ', s.faculty || '-'],
-  ['ฝ่าย', s.department || '-'],
-  ['กิจกรรม', s.event.event_name],
-      .map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v || '—') + '</dd>')
-      .join('');
+      selected = s;
+
+      $('student-details').innerHTML = [
+        ['รหัสนักศึกษา', s.student_id],
+        ['ชื่อ-นามสกุล', s.full_name],
+        ['ชื่อเล่น', s.nickname || '-'],
+        ['ชั้นปี', s.year || '-'],
+        ['คณะ', s.faculty || '-'],
+        ['ฝ่าย', s.department || '-'],
+        ['กิจกรรม', s.event.event_name]
+      ].map(([k, v]) =>
+        '<dt>' + esc(k) + '</dt><dd>' + esc(v || '-') + '</dd>'
+      ).join('');
+
     $('pin-group').hidden = !s.event.requiresPin;
     $('pin').required = s.event.requiresPin;
     $('checking').hidden = true;
