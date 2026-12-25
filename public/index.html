@@ -3281,12 +3281,15 @@ $('lookup').addEventListener('submit', async (e) => {
     const s = await api('getStudentById', { studentId: id, eventId });
     if (!allowed() || current?.event_id !== eventId) throw Error('กิจกรรมเปลี่ยนหรือปิดแล้ว');
     selected = s;
-    $('student-details').innerHTML = [
-      ['รหัสนักศึกษา', s.student_id],
-      ['ชื่อ-นามสกุล', s.full_name],
-      ['กิจกรรม', s.event.event_name],
-      ['วันที่', fmtDate(s.event.event_date)],
-    ]
+selected = s;
+$('student-details').innerHTML = [
+  ['รหัสนักศึกษา', s.student_id],
+  ['ชื่อ-นามสกุล', s.full_name],
+  ['ชื่อเล่น', s.nickname || '-'],
+  ['ชั้นปี', s.year || '-'],
+  ['คณะ', s.faculty || '-'],
+  ['ฝ่าย', s.department || '-'],
+  ['กิจกรรม', s.event.event_name],
       .map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v || '—') + '</dd>')
       .join('');
     $('pin-group').hidden = !s.event.requiresPin;
